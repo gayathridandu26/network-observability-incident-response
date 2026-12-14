@@ -1,0 +1,16 @@
+{
+  "scope": "Synthetic routing events plus live loopback TCP checks; no live BGP/OSPF routers",
+  "python": "3.13.5",
+  "initial_unique_events": 6,
+  "replay_duplicates": 8,
+  "batch_inserted": 1000,
+  "batch_api_ms": 64.16,
+  "total_unique_events": 1009,
+  "incidents": 504,
+  "open_incidents": 1,
+  "loopback_states": [
+    "up",
+    "down",
+    "up"
+  ]
+}

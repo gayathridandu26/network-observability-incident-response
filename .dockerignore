@@ -1,0 +1,9 @@
+output/
+.venv/
+.git/
+__pycache__/
+.env
+
+.pytest_cache/
+.coverage
+*.db*

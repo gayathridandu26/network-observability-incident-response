@@ -1,0 +1,58 @@
+[
+  {
+    "event_id": "3",
+    "time": "2026-01-01T00:03:00Z",
+    "device": "edge-01",
+    "signal": "bgp",
+    "state": "up"
+  },
+  {
+    "event_id": "1",
+    "time": "2026-01-01T00:00:00Z",
+    "device": "edge-01",
+    "signal": "bgp",
+    "state": "down"
+  },
+  {
+    "event_id": "2",
+    "time": "2026-01-01T00:01:00Z",
+    "device": "edge-01",
+    "signal": "bgp",
+    "state": "down"
+  },
+  {
+    "event_id": "3",
+    "time": "2026-01-01T00:03:00Z",
+    "device": "edge-01",
+    "signal": "bgp",
+    "state": "up"
+  },
+  {
+    "event_id": "4",
+    "time": "2026-01-01T00:04:00Z",
+    "device": "core-02",
+    "signal": "interface",
+    "state": "down"
+  },
+  {
+    "event_id": "5",
+    "time": "2026-01-01T00:05:00Z",
+    "device": "edge-01",
+    "signal": "ospf",
+    "state": "down"
+  },
+  {
+    "event_id": "6",
+    "time": "2026-01-01T00:06:00Z",
+    "device": "edge-01",
+    "signal": "ospf",
+    "state": "up"
+  },
+  {
+    "event_id": "1",
+    "time": "2026-01-01T00:00:00Z",
+    "device": "edge-01",
+    "signal": "bgp",
+    "state": "down"
+  }
+]

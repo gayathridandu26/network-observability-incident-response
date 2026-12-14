@@ -1,0 +1,13 @@
+groups:
+  - name: lab-alerts
+    rules:
+      - alert: LabServiceUnavailable
+        expr: up{job="network-lab"} == 0
+        for: 30s
+        labels:
+          severity: critical
+      - alert: LabFindingPresent
+        expr: lab_network_open_incidents > 0
+        for: 30s
+        labels:
+          severity: warning

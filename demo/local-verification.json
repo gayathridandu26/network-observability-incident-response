@@ -1,0 +1,10 @@
+{
+  "python": "3.13.5",
+  "pytest_passed": 13,
+  "yaml_files_parsed": 4,
+  "live_loopback_http": true,
+  "docker_runtime": "not run",
+  "prometheus_runtime": "not run",
+  "remote_ci": "not run",
+  "frr_runtime": "not run"
+}

@@ -1,0 +1,38 @@
+services:
+  api:
+    build: .
+    ports: ["127.0.0.1:8001:8000"]
+    env_file: .env
+    volumes: ["lab-state:/app/output"]
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    ports: ["127.0.0.1:9091:9090"]
+    volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro"]
+    depends_on: [api]
+  router-a:
+    build:
+      context: ./routing
+      args: {ROUTER: router-a}
+    profiles: [routing]
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]
+    networks:
+      routing-lab: {ipv4_address: 172.30.85.11}
+  router-b:
+    build:
+      context: ./routing
+      args: {ROUTER: router-b}
+    profiles: [routing]
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]
+    networks:
+      routing-lab: {ipv4_address: 172.30.85.12}
+networks:
+  routing-lab:
+    internal: true
+    ipam:
+      config: [{subnet: 172.30.85.0/24}]
+volumes:
+  lab-state:
