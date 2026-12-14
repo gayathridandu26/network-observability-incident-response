@@ -1,0 +1,65 @@
+name: Engineering and deployment verification
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Unit and API integration tests
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pytest -q
+          python demo_run.py
+
+      - name: Start fresh container lab
+        run: |
+          python setup_env.py
+          docker compose --profile monitoring config --quiet
+          docker compose --profile monitoring up -d --build
+
+      - name: Verify Prometheus configuration
+        run: |
+          docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
+          docker compose exec -T prometheus promtool check rules /etc/prometheus/alerts.yml
+
+      - name: Verify live HTTP, restart persistence and monitoring
+        run: python deployment_smoke.py
+
+      - name: Start routing lab and verify live adjacencies
+        run: |
+          docker compose --profile routing up -d --build router-a router-b
+          python routing_smoke.py
+
+      - name: Capture service diagnostics
+        if: always()
+        run: |
+          mkdir -p output
+          docker compose --profile "*" ps -a > output/compose-status.txt || true
+          docker compose --profile "*" logs --no-color > output/compose-logs.txt || true
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-verification
+          path: |
+            output/*-smoke.json
+            output/compose-status.txt
+            output/compose-logs.txt
+            demo/summary.json
+
+      - name: Clean up disposable lab
+        if: always()
+        run: docker compose --profile '*' down -v --remove-orphans
